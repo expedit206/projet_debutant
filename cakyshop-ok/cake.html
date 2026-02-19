@@ -1,0 +1,1093 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CakyShop - Douceurs Artisanales</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        /* ==================== */
+        /* VARIABLES & RESET */
+        /* ==================== */
+        :root {
+            --primary: #ff7bac;
+            --secondary: #ffb347;
+            --accent: #9c27b0;
+            --light: #fff9f5;
+            --dark: #3a2c2c;
+            --text: #4a3c3c;
+            --shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+            --transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+            --border-radius: 15px;
+            --gradient: linear-gradient(135deg, var(--primary), var(--secondary));
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            scroll-padding-top: 80px;
+        }
+
+        body {
+            background-color: var(--light);
+            color: var(--text);
+            overflow-x: hidden;
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        section {
+            padding: 100px 0;
+        }
+
+        h1,
+        h2,
+        h3,
+        h4 {
+            font-weight: 700;
+            line-height: 1.2;
+        }
+
+        h2 {
+            font-size: 2.8rem;
+            margin-bottom: 20px;
+            color: var(--dark);
+            position: relative;
+            display: inline-block;
+        }
+
+        h2::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 4px;
+            background: var(--gradient);
+            border-radius: 2px;
+        }
+
+        .section-subtitle {
+            text-align: center;
+            font-size: 1.2rem;
+            color: #888;
+            margin-bottom: 60px;
+            max-width: 700px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .btn {
+            display: inline-block;
+            background: var(--gradient);
+            color: white;
+            padding: 15px 35px;
+            border-radius: 50px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            border: none;
+            cursor: pointer;
+            transition: var(--transition);
+            box-shadow: 0 4px 15px rgba(255, 123, 172, 0.3);
+            position: relative;
+            overflow: hidden;
+            z-index: 1;
+        }
+
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(255, 123, 172, 0.4);
+        }
+
+        .btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 0%;
+            height: 100%;
+            background: linear-gradient(135deg, var(--secondary), var(--primary));
+            transition: all 0.5s ease;
+            z-index: -1;
+        }
+
+        .btn:hover::before {
+            width: 100%;
+        }
+
+        /* ==================== */
+        /* NAVIGATION */
+        /* ==================== */
+        nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            padding: 20px 0;
+            z-index: 1000;
+            background-color: rgba(255, 249, 245, 0.95);
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.05);
+            transition: var(--transition);
+        }
+
+        nav.active {
+            padding: 15px 0;
+            background-color: rgba(255, 249, 245, 0.98);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        }
+
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            text-decoration: none;
+            color: var(--dark);
+            font-size: 1.8rem;
+            font-weight: 700;
+        }
+
+        .logo img {
+            height: 50px;
+            margin-right: 10px;
+            transition: var(--transition);
+        }
+
+        .logo:hover img {
+            transform: rotate(-10deg) scale(1.1);
+        }
+
+        .logo span {
+            color: var(--primary);
+        }
+
+        .navigation {
+            display: flex;
+            list-style: none;
+        }
+
+        .navigation li {
+            margin-left: 30px;
+        }
+
+        .navigation a {
+            color: var(--dark);
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 1.05rem;
+            padding: 8px 0;
+            position: relative;
+            transition: var(--transition);
+        }
+
+        .navigation a::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 3px;
+            background: var(--gradient);
+            transition: var(--transition);
+            border-radius: 3px;
+        }
+
+        .navigation a:hover,
+        .navigation a.active {
+            color: var(--primary);
+        }
+
+        .navigation a:hover::after,
+        .navigation a.active::after {
+            width: 100%;
+        }
+
+        #burger-menu {
+            display: none;
+            font-size: 1.8rem;
+            color: var(--dark);
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        #burger-menu:hover {
+            color: var(--primary);
+        }
+
+        /* ==================== */
+        /* HOME SECTION */
+        /* ==================== */
+        #home {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            position: relative;
+            overflow: hidden;
+            background: linear-gradient(rgba(255, 249, 245, 0.9), rgba(255, 249, 245, 0.8)),
+                url('https://images.unsplash.com/photo-1578985545062-69928b1d9587?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1089&q=80') center/cover no-repeat;
+        }
+
+        .home-content {
+            max-width: 700px;
+            position: relative;
+            z-index: 2;
+        }
+
+        .home-content span {
+            display: inline-block;
+            background: var(--gradient);
+            color: white;
+            padding: 10px 25px;
+            border-radius: 50px;
+            font-weight: 600;
+            margin-bottom: 20px;
+            letter-spacing: 1px;
+            box-shadow: 0 5px 15px rgba(255, 123, 172, 0.3);
+        }
+
+        .home-content h1 {
+            font-size: 3.5rem;
+            margin-bottom: 20px;
+            color: var(--dark);
+            line-height: 1.1;
+        }
+
+        .home-content p {
+            font-size: 1.2rem;
+            margin-bottom: 35px;
+            color: #666;
+        }
+
+        .floating-elements {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: 0;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .floating-elements i {
+            position: absolute;
+            color: rgba(255, 123, 172, 0.2);
+            font-size: 2rem;
+            animation: float 6s ease-in-out infinite;
+        }
+
+        .floating-elements i:nth-child(1) {
+            top: 20%;
+            left: 10%;
+            animation-delay: 0s;
+        }
+
+        .floating-elements i:nth-child(2) {
+            top: 60%;
+            left: 85%;
+            animation-delay: 1s;
+        }
+
+        .floating-elements i:nth-child(3) {
+            top: 80%;
+            left: 15%;
+            animation-delay: 2s;
+        }
+
+        .floating-elements i:nth-child(4) {
+            top: 40%;
+            left: 90%;
+            animation-delay: 3s;
+        }
+
+        .floating-elements i:nth-child(5) {
+            top: 10%;
+            left: 80%;
+            animation-delay: 4s;
+        }
+
+        @keyframes float {
+
+            0%,
+            100% {
+                transform: translateY(0) rotate(0deg);
+            }
+
+            50% {
+                transform: translateY(-20px) rotate(10deg);
+            }
+        }
+
+        /* ==================== */
+        /* ABOUT SECTION */
+        /* ==================== */
+        .about-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            margin-top: 50px;
+        }
+
+        .about-box {
+            background: white;
+            border-radius: var(--border-radius);
+            padding: 30px;
+            text-align: center;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .about-box:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+        }
+
+        .about-box::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 5px;
+            background: var(--gradient);
+        }
+
+        .box-img {
+            width: 150px;
+            height: 150px;
+            margin: 0 auto 20px;
+            border-radius: 50%;
+            overflow: hidden;
+            border: 5px solid #ffebf3;
+            transition: var(--transition);
+        }
+
+        .about-box:hover .box-img {
+            transform: scale(1.1);
+            border-color: var(--primary);
+        }
+
+        .box-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .about-box h3 {
+            font-size: 1.5rem;
+            margin-bottom: 10px;
+            color: var(--dark);
+        }
+
+        .about-box h4 {
+            font-size: 1.3rem;
+            color: var(--primary);
+            font-weight: 700;
+        }
+
+        /* ==================== */
+        /* PRODUCTS SECTION */
+        /* ==================== */
+        #products {
+            background-color: #fff5f9;
+        }
+
+        .products-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 30px;
+            margin-top: 50px;
+        }
+
+        .product-box {
+            background: white;
+            border-radius: var(--border-radius);
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+            position: relative;
+        }
+
+        .product-box:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+        }
+
+        .product-box-img {
+            height: 220px;
+            overflow: hidden;
+        }
+
+        .product-box-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: var(--transition);
+        }
+
+        .product-box:hover .product-box-img img {
+            transform: scale(1.1);
+        }
+
+        .product-content {
+            padding: 25px;
+            position: relative;
+        }
+
+        .product-box h4 {
+            font-size: 1.3rem;
+            margin-bottom: 10px;
+            color: var(--dark);
+        }
+
+        .product-box h5 {
+            font-size: 1.5rem;
+            color: var(--primary);
+            font-weight: 700;
+            margin-bottom: 20px;
+        }
+
+        .product-box .fa-cart-plus {
+            position: absolute;
+            bottom: 25px;
+            right: 25px;
+            width: 50px;
+            height: 50px;
+            background: var(--gradient);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.3rem;
+            cursor: pointer;
+            transition: var(--transition);
+            box-shadow: 0 5px 15px rgba(255, 123, 172, 0.3);
+        }
+
+        .product-box .fa-cart-plus:hover {
+            transform: scale(1.1) rotate(90deg);
+        }
+
+        /* ==================== */
+        /* REVIEW SECTION */
+        /* ==================== */
+        .reviews-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+            gap: 30px;
+            margin-top: 50px;
+        }
+
+        .review-box {
+            background: white;
+            border-radius: var(--border-radius);
+            padding: 35px;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+            position: relative;
+        }
+
+        .review-box:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+        }
+
+        .review-box::before {
+            content: '"';
+            position: absolute;
+            top: 20px;
+            right: 25px;
+            font-size: 5rem;
+            color: rgba(255, 123, 172, 0.1);
+            font-family: Georgia, serif;
+        }
+
+        .review-box img {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            object-fit: cover;
+            margin-bottom: 20px;
+            border: 5px solid #ffebf3;
+        }
+
+        .stars {
+            color: #ffc107;
+            margin-bottom: 15px;
+            font-size: 1.2rem;
+        }
+
+        .review-box h3 {
+            font-size: 1.3rem;
+            margin-bottom: 15px;
+            color: var(--dark);
+        }
+
+        .review-box p {
+            font-style: italic;
+            color: #777;
+        }
+
+        /* ==================== */
+        /* CONTACT SECTION */
+        /* ==================== */
+        #contacts {
+            background-color: #fff5f9;
+        }
+
+        .contacts-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 50px;
+            margin-top: 50px;
+        }
+
+        .contact-infos h3 {
+            font-size: 2rem;
+            margin-bottom: 25px;
+            color: var(--dark);
+        }
+
+        .contact-infos p {
+            margin-bottom: 30px;
+            font-size: 1.1rem;
+        }
+
+        .adresse {
+            margin-bottom: 30px;
+        }
+
+        .adresse i {
+            display: flex;
+            align-items: center;
+            margin-bottom: 15px;
+            color: var(--primary);
+            font-size: 1.1rem;
+        }
+
+        .adresse i span {
+            margin-left: 15px;
+            color: var(--text);
+        }
+
+        .social {
+            display: flex;
+            gap: 15px;
+        }
+
+        .social a {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: white;
+            color: var(--primary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.3rem;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+        }
+
+        .social a:hover {
+            background: var(--gradient);
+            color: white;
+            transform: translateY(-5px);
+        }
+
+        .contact-form form {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .contact-form input,
+        .contact-form textarea {
+            padding: 18px 20px;
+            border: none;
+            border-radius: 10px;
+            background: white;
+            font-size: 1rem;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            transition: var(--transition);
+        }
+
+        .contact-form input:focus,
+        .contact-form textarea:focus {
+            outline: none;
+            box-shadow: 0 5px 20px rgba(255, 123, 172, 0.2);
+        }
+
+        .contact-form textarea {
+            min-height: 150px;
+            resize: vertical;
+        }
+
+        /* ==================== */
+        /* FOOTER */
+        /* ==================== */
+        .copy {
+            background: var(--dark);
+            color: white;
+            text-align: center;
+            padding: 30px 0;
+            font-size: 1rem;
+        }
+
+        /* ==================== */
+        /* RESPONSIVE DESIGN */
+        /* ==================== */
+        @media (max-width: 992px) {
+            h2 {
+                font-size: 2.5rem;
+            }
+
+            .home-content h1 {
+                font-size: 3rem;
+            }
+
+            .navigation {
+                position: fixed;
+                top: 80px;
+                left: -100%;
+                width: 100%;
+                height: calc(100vh - 80px);
+                background: white;
+                flex-direction: column;
+                align-items: center;
+                justify-content: flex-start;
+                padding-top: 50px;
+                transition: var(--transition);
+                box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            }
+
+            .navigation.active {
+                left: 0;
+            }
+
+            .navigation li {
+                margin: 15px 0;
+            }
+
+            .navigation a {
+                font-size: 1.3rem;
+            }
+
+            #burger-menu {
+                display: block;
+            }
+
+            .floating-elements {
+                display: none;
+            }
+        }
+
+        @media (max-width: 768px) {
+            section {
+                padding: 70px 0;
+            }
+
+            h2 {
+                font-size: 2.2rem;
+            }
+
+            .home-content h1 {
+                font-size: 2.5rem;
+            }
+
+            .home-content p {
+                font-size: 1.1rem;
+            }
+        }
+
+        @media (max-width: 576px) {
+            h2 {
+                font-size: 1.8rem;
+            }
+
+            .home-content h1 {
+                font-size: 2rem;
+            }
+
+            .home-content span {
+                font-size: 0.9rem;
+            }
+
+            .btn {
+                padding: 12px 25px;
+                font-size: 0.9rem;
+            }
+
+            .contacts-container {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- ==================== -->
+    <!-- NAVIGATION -->
+    <!-- ==================== -->
+    <nav class="active">
+        <div class="container nav-container">
+            <a href="#" class="logo">
+                <img src="https://cdn-icons-png.flaticon.com/512/3082/3082383.png" alt="CakyShop Logo">
+                Caky<span>Shop</span>
+            </a>
+            <ul class="navigation">
+                <li><a href="#home" class="active">Accueil</a></li>
+                <li><a href="#about">À propos</a></li>
+                <li><a href="#products">Produits</a></li>
+                <li><a href="#review">Avis</a></li>
+                <li><a href="#contacts">Contact</a></li>
+            </ul>
+            <div id="burger-menu" class="fas fa-bars"></div>
+        </div>
+    </nav>
+
+    <!-- ==================== -->
+    <!-- HOME SECTION -->
+    <!-- ==================== -->
+    <section id="home" class="home">
+        <div class="container">
+            <div class="home-content">
+                <span>Bienvenue au palais du goût</span>
+                <h1>L'Écrin Gourmand<br>Douceurs Artisanales</h1>
+                <p>Découvrez nos créations pâtissières uniques, préparées avec passion et des ingrédients soigneusement
+                    sélectionnés. Chaque gâteau raconte une histoire de saveurs et de textures exquises.</p>
+                <a href="#products" class="btn">Découvrir nos produits</a>
+            </div>
+        </div>
+        <div class="floating-elements">
+            <i class="fas fa-cookie-bite"></i>
+            <i class="fas fa-birthday-cake"></i>
+            <i class="fas fa-cupcake"></i>
+            <i class="fas fa-ice-cream"></i>
+            <i class="fas fa-stroopwafel"></i>
+        </div>
+    </section>
+
+    <!-- ==================== -->
+    <!-- ABOUT SECTION -->
+    <!-- ==================== -->
+    <section id="about" class="about">
+        <div class="container">
+            <h2>Notre Sélection</h2>
+            <p class="section-subtitle">Découvrez nos spécialités pâtissières, créées avec passion et le meilleur des
+                ingrédients</p>
+            <div class="about-container">
+                <div class="about-box">
+                    <div class="box-img">
+                        <img src="https://images.unsplash.com/photo-1571115764595-644a1f56a55c?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=580&q=80"
+                            alt="Cake Design">
+                    </div>
+                    <h3>Cake Design</h3>
+                    <h4>45,99€</h4>
+                </div>
+                <div class="about-box">
+                    <div class="box-img">
+                        <img src="https://images.unsplash.com/photo-1563729784474-d77dbb933a9e?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=580&q=80"
+                            alt="Cupcakes">
+                    </div>
+                    <h3>Cupcakes Créatifs</h3>
+                    <h4>24,99€</h4>
+                </div>
+                <div class="about-box">
+                    <div class="box-img">
+                        <img src="https://images.unsplash.com/photo-1559620192-032c64bc86af?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=580&q=80"
+                            alt="Macarons">
+                    </div>
+                    <h3>Macarons Français</h3>
+                    <h4>32,50€</h4>
+                </div>
+                <div class="about-box">
+                    <div class="box-img">
+                        <img src="https://images.unsplash.com/photo-1621303837174-89787a7d4729?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=580&q=80"
+                            alt="Tartes">
+                    </div>
+                    <h3>Tartes Fruitées</h3>
+                    <h4>28,75€</h4>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== -->
+    <!-- PRODUCTS SECTION -->
+    <!-- ==================== -->
+    <section id="products" class="products">
+        <div class="container">
+            <h2>Nos Produits</h2>
+            <p class="section-subtitle">Des créations uniques pour toutes les occasions, de la pâtisserie quotidienne
+                aux événements spéciaux</p>
+            <div class="products-container">
+                <div class="product-box">
+                    <div class="product-box-img">
+                        <img src="https://images.unsplash.com/photo-1558961363-fa8fdf82db35?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=580&q=80"
+                            alt="Gâteau Chocolat">
+                    </div>
+                    <div class="product-content">
+                        <h4>Gâteau Chocolat Noir</h4>
+                        <h5>19,99€</h5>
+                        <i class="fas fa-cart-plus"></i>
+                    </div>
+                </div>
+                <div class="product-box">
+                    <div class="product-box-img">
+                        <img src="https://images.unsplash.com/photo-1578985545062-69928b1d9587?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=580&q=80"
+                            alt="Gâteau Anniversaire">
+                    </div>
+                    <div class="product-content">
+                        <h4>Gâteau d'Anniversaire</h4>
+                        <h5>29,99€</h5>
+                        <i class="fas fa-cart-plus"></i>
+                    </div>
+                </div>
+                <div class="product-box">
+                    <div class="product-box-img">
+                        <img src="https://images.unsplash.com/photo-1563729784474-d77dbb933a9e?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=580&q=80"
+                            alt="Cupcakes">
+                    </div>
+                    <div class="product-content">
+                        <h4>Assortiment de Cupcakes</h4>
+                        <h5>24,50€</h5>
+                        <i class="fas fa-cart-plus"></i>
+                    </div>
+                </div>
+                <div class="product-box">
+                    <div class="product-box-img">
+                        <img src="https://images.unsplash.com/photo-1627834377411-8da1fabc5c73?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=580&q=80"
+                            alt="Cheesecake">
+                    </div>
+                    <div class="product-content">
+                        <h4>Cheesecake Fruits Rouges</h4>
+                        <h5>22,99€</h5>
+                        <i class="fas fa-cart-plus"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== -->
+    <!-- REVIEW SECTION -->
+    <!-- ==================== -->
+    <section id="review" class="review">
+        <div class="container">
+            <h2>Les Avis Clients</h2>
+            <p class="section-subtitle">Découvrez ce que nos clients disent de nos créations pâtissières</p>
+            <div class="reviews-container">
+                <div class="review-box">
+                    <img src="https://randomuser.me/api/portraits/women/32.jpg" alt="Sophie Martin">
+                    <div class="stars">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                    </div>
+                    <h3>Sophie Martin</h3>
+                    <p>Le gâteau d'anniversaire était absolument délicieux ! Tout le monde a adoré. La décoration était
+                        magnifique et le goût exceptionnel. Je recommande vivement CakyShop !</p>
+                </div>
+                <div class="review-box">
+                    <img src="https://randomuser.me/api/portraits/men/54.jpg" alt="Thomas Leroy">
+                    <div class="stars">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star-half-alt"></i>
+                    </div>
+                    <h3>Thomas Leroy</h3>
+                    <p>Commande régulière pour mes réunions d'affaires. Les macarons sont toujours parfaits et
+                        impressionnent à chaque fois mes clients. Un service impeccable !</p>
+                </div>
+                <div class="review-box">
+                    <img src="https://randomuser.me/api/portraits/women/67.jpg" alt="Émilie Dubois">
+                    <div class="stars">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                    </div>
+                    <h3>Émilie Dubois</h3>
+                    <p>J'ai commandé un cake design pour le mariage de ma sœur. C'était une véritable œuvre d'art et le
+                        goût était à la hauteur de la beauté du gâteau. Merci CakyShop !</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== -->
+    <!-- CONTACT SECTION -->
+    <!-- ==================== -->
+    <section id="contacts" class="contacts">
+        <div class="container">
+            <h2>Contactez-nous</h2>
+            <p class="section-subtitle">Une question, une commande spéciale ? N'hésitez pas à nous contacter</p>
+            <div class="contacts-container">
+                <div class="contact-infos">
+                    <h3>Commandez vos douceurs</h3>
+                    <p>Nous créons des pâtisseries sur mesure pour tous vos événements. N'hésitez pas à nous contacter
+                        pour discuter de votre projet.</p>
+                    <div class="adresse">
+                        <i class="fas fa-map-marker-alt"><span>123 Rue Gourmande, 75000 Paris</span></i>
+                        <i class="fas fa-phone"><span>+33 1 23 45 67 89</span></i>
+                        <i class="fas fa-envelope"><span>contact@cakyshop.com</span></i>
+                        <i class="fas fa-clock"><span>Lun-Sam: 8h-20h | Dim: 9h-18h</span></i>
+                    </div>
+                    <div class="social">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-pinterest-p"></i></a>
+                    </div>
+                </div>
+                <div class="contact-form">
+                    <form action="#">
+                        <input type="text" placeholder="Votre nom" required>
+                        <input type="email" placeholder="Votre email" required>
+                        <input type="text" placeholder="Sujet" required>
+                        <textarea placeholder="Votre message" required></textarea>
+                        <button type="submit" class="btn">Envoyer le message</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== -->
+    <!-- FOOTER -->
+    <!-- ==================== -->
+    <div class="copy">
+        <div class="container">
+            <p>&copy; 2024 - CakyShop.com Tous droits réservés | Pâtisseries artisanales faites avec passion</p>
+        </div>
+    </div>
+
+    <script>
+        // Sélection des éléments DOM
+        const sections = document.querySelectorAll('section');
+        const header = document.querySelector('nav');
+        const btnBurger = document.querySelector('#burger-menu');
+        const nav = document.querySelector('.navigation');
+        const linkNav = document.querySelectorAll('.navigation a');
+
+        // Gestion du menu burger
+        btnBurger.addEventListener('click', () => {
+            nav.classList.toggle('active');
+            btnBurger.classList.toggle('fa-times');
+            btnBurger.classList.toggle('fa-bars');
+        });
+
+        // Fermer le menu burger au clic sur un lien
+        linkNav.forEach(link => {
+            link.addEventListener('click', () => {
+                nav.classList.remove('active');
+                btnBurger.classList.remove('fa-times');
+                btnBurger.classList.add('fa-bars');
+            });
+        });
+
+        // Changement du header au scroll
+        window.addEventListener('scroll', () => {
+            header.classList.toggle('active', window.scrollY > 50);
+        });
+
+        // Activation des liens de navigation selon la section visible
+        const scrollActive = () => {
+            const scrollY = window.pageYOffset;
+
+            sections.forEach(section => {
+                const sectionHeight = section.offsetHeight;
+                const sectionTop = section.offsetTop - 150;
+                const sectionId = section.getAttribute('id');
+
+                if (scrollY > sectionTop && scrollY <= sectionTop + sectionHeight) {
+                    linkNav.forEach(link => {
+                        link.classList.remove('active');
+                        if (link.getAttribute('href') === `#${sectionId}`) {
+                            link.classList.add('active');
+                        }
+                    });
+                }
+            });
+        };
+
+        // Fermer le menu burger au scroll
+        window.addEventListener('scroll', () => {
+            if (nav.classList.contains('active')) {
+                nav.classList.remove('active');
+                btnBurger.classList.remove('fa-times');
+                btnBurger.classList.add('fa-bars');
+            }
+        });
+
+        // Initialiser les événements
+        window.addEventListener('scroll', scrollActive);
+
+        // Animation d'apparition des sections au défilement
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -100px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, observerOptions);
+
+        // Appliquer l'animation aux sections
+        sections.forEach(section => {
+            section.style.opacity = '0';
+            section.style.transform = 'translateY(30px)';
+            section.style.transition = 'opacity 0.8s ease, transform 0.8s ease';
+            observer.observe(section);
+        });
+
+        // Animation des cartes de produits au chargement
+        document.addEventListener('DOMContentLoaded', () => {
+            const productBoxes = document.querySelectorAll('.product-box, .review-box, .about-box');
+
+            productBoxes.forEach((box, index) => {
+                box.style.opacity = '0';
+                box.style.transform = 'translateY(20px)';
+                box.style.transition = `opacity 0.6s ease ${index * 0.1}s, transform 0.6s ease ${index * 0.1}s`;
+
+                setTimeout(() => {
+                    box.style.opacity = '1';
+                    box.style.transform = 'translateY(0)';
+                }, 300 + (index * 100));
+            });
+        });
+    </script>
+</body>
+
+</html>

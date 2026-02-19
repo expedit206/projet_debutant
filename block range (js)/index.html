@@ -1,0 +1,1384 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+        <meta charset="UTF-8">
+        <meta http-equiv="X-UA-Compatible" content="IE=edge">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        
+        <!-- Meta tags pour le partage sur réseaux sociaux -->
+        <meta property="og:title" content="15 Puzzle Adventure - Jeu de Puzzle Gratuit">
+        <meta property="og:description"
+            content="Défiez vos compétences avec ce puzzle classique revisité ! Déplacez les tuiles stratégiquement pour résoudre le puzzle. Jouez maintenant !">
+        <meta property="og:image" content="https://votre-domaine.com/images/puzzle-preview.jpg">
+        <meta property="og:url" content="https://votre-domaine.com/15-puzzle-adventure">
+        <meta property="og:type" content="website">
+        <meta property="og:site_name" content="15 Puzzle Adventure">
+        <meta property="og:locale" content="fr_FR">
+        
+        <!-- Twitter Card -->
+        <meta name="twitter:card" content="summary_large_image">
+        <meta name="twitter:title" content="15 Puzzle Adventure">
+        <meta name="twitter:description" content="Jeu de puzzle classique avec effets visuels époustouflants !">
+        <meta name="twitter:image" content="https://votre-domaine.com/images/puzzle-twitter-card.jpg">
+        <meta name="twitter:site" content="@votrecompte">
+        
+        <!-- Autres meta tags importants -->
+        <meta name="description"
+            content="Jouez au célèbre jeu de puzzle 15 avec des effets visuels époustouflants, des power-ups et un système d'achievements !">
+        <meta name="keywords" content="puzzle, jeu, 15 puzzle, jeu en ligne, jeu gratuit, puzzle game">
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>15 Puzzle Adventure</title>
+    <style>
+        /* [STYLES REMAIN THE SAME AS BEFORE] */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', system-ui, sans-serif;
+            background: linear-gradient(135deg, #0f0c29, #302b63, #24243e);
+            color: white;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        .game-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 30px;
+            position: relative;
+        }
+
+        h1 {
+            font-size: 3.5rem;
+            background: linear-gradient(90deg, #ff6b6b, #ffd93d, #6bcf7f, #4d96ff);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            text-shadow: 0 0 20px rgba(255, 255, 255, 0.1);
+            animation: titleGlow 4s ease-in-out infinite alternate;
+        }
+
+        @keyframes titleGlow {
+            0% {
+                filter: drop-shadow(0 0 10px rgba(255, 107, 107, 0.5));
+            }
+
+            33% {
+                filter: drop-shadow(0 0 10px rgba(255, 217, 61, 0.5));
+            }
+
+            66% {
+                filter: drop-shadow(0 0 10px rgba(107, 207, 127, 0.5));
+            }
+
+            100% {
+                filter: drop-shadow(0 0 10px rgba(77, 150, 255, 0.5));
+            }
+        }
+
+        .subtitle {
+            color: rgba(255, 255, 255, 0.8);
+            font-size: 1.2rem;
+            margin-top: 10px;
+        }
+
+        .game-area {
+            display: grid;
+            grid-template-columns: 1fr 400px;
+            gap: 30px;
+        }
+
+        /* BOARD STYLES */
+        .board-container {
+            position: relative;
+            perspective: 1000px;
+        }
+
+        .board {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 12px;
+            width: 100%;
+            max-width: 500px;
+            aspect-ratio: 1;
+            background: rgba(255, 255, 255, 0.1);
+            padding: 15px;
+            border-radius: 20px;
+            backdrop-filter: blur(10px);
+            border: 2px solid rgba(255, 255, 255, 0.2);
+            transform-style: preserve-3d;
+            transition: transform 0.3s ease;
+        }
+
+        .board.shake {
+            animation: shake 0.5s ease;
+        }
+
+        @keyframes shake {
+
+            0%,
+            100% {
+                transform: translateX(0);
+            }
+
+            25% {
+                transform: translateX(-10px);
+            }
+
+            75% {
+                transform: translateX(10px);
+            }
+        }
+
+        .tile {
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            font-weight: bold;
+            border-radius: 12px;
+            cursor: pointer;
+            user-select: none;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            transform-style: preserve-3d;
+            overflow: hidden;
+        }
+
+        .tile::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(145deg, #667eea, #764ba2);
+            z-index: -1;
+        }
+
+        .tile.number {
+            color: white;
+            transform: translateZ(20px);
+            box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2);
+        }
+
+        .tile.number:hover {
+            transform: translateZ(30px) scale(1.05);
+            box-shadow: 0 12px 24px rgba(0, 0, 0, 0.3);
+        }
+
+        .tile.empty {
+            background: rgba(255, 255, 255, 0.05);
+            box-shadow: inset 0 0 20px rgba(255, 255, 255, 0.1);
+            cursor: default;
+        }
+
+        .tile.correct {
+            background: linear-gradient(145deg, #6bcf7f, #4caf50);
+        }
+
+        .tile.highlight {
+            animation: pulse 1.5s infinite;
+        }
+
+        @keyframes pulse {
+            0% {
+                box-shadow: 0 0 0 0 rgba(107, 207, 127, 0.7);
+            }
+
+            70% {
+                box-shadow: 0 0 0 10px rgba(107, 207, 127, 0);
+            }
+
+            100% {
+                box-shadow: 0 0 0 0 rgba(107, 207, 127, 0);
+            }
+        }
+
+        /* SIDEBAR STYLES */
+        .sidebar {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .stats-card,
+        .achievements-card,
+        .difficulty-card,
+        .powerups-card {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border-radius: 15px;
+            padding: 20px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .card-title {
+            font-size: 1.2rem;
+            margin-bottom: 15px;
+            color: #ffd93d;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+        }
+
+        .stat {
+            text-align: center;
+        }
+
+        .stat-value {
+            font-size: 2rem;
+            font-weight: bold;
+            color: #4d96ff;
+        }
+
+        .stat-label {
+            font-size: 0.9rem;
+            color: rgba(255, 255, 255, 0.7);
+        }
+
+        .achievements-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 10px;
+        }
+
+        .achievement {
+            text-align: center;
+            padding: 10px;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 8px;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .achievement:hover {
+            background: rgba(255, 255, 255, 0.1);
+            transform: translateY(-2px);
+        }
+
+        .achievement.locked {
+            opacity: 0.5;
+            filter: grayscale(1);
+        }
+
+        .achievement-icon {
+            font-size: 1.5rem;
+            margin-bottom: 5px;
+        }
+
+        .difficulty-buttons {
+            display: flex;
+            gap: 10px;
+            margin-top: 10px;
+        }
+
+        .difficulty-btn {
+            flex: 1;
+            padding: 10px;
+            background: rgba(77, 150, 255, 0.2);
+            border: 2px solid rgba(77, 150, 255, 0.3);
+            color: white;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .difficulty-btn.active {
+            background: rgba(77, 150, 255, 0.8);
+            border-color: #4d96ff;
+        }
+
+        .difficulty-btn:hover:not(.active) {
+            background: rgba(77, 150, 255, 0.4);
+        }
+
+        .powerups-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 10px;
+        }
+
+        .powerup-btn {
+            padding: 15px;
+            background: linear-gradient(135deg, #ff6b6b, #ff8e8e);
+            border: none;
+            color: white;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: bold;
+        }
+
+        .powerup-btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        .powerup-btn:hover:not(:disabled) {
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(255, 107, 107, 0.3);
+        }
+
+        .powerup-btn.cooldown {
+            background: linear-gradient(135deg, #666, #888);
+        }
+
+        /* COMPETITION AREA */
+        .competition-area {
+            margin-top: 30px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 15px;
+            padding: 20px;
+        }
+
+        .competition-timer {
+            font-size: 2rem;
+            text-align: center;
+            color: #ffd93d;
+            margin: 20px 0;
+        }
+
+        .competition-leaderboard {
+            display: flex;
+            justify-content: space-around;
+            margin-top: 20px;
+        }
+
+        .leaderboard-entry {
+            text-align: center;
+            padding: 10px;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 10px;
+            min-width: 120px;
+        }
+
+        .leaderboard-entry.current {
+            background: rgba(107, 207, 127, 0.2);
+            border: 2px solid #6bcf7f;
+        }
+
+        /* CONTROLS */
+        .controls {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+            margin-top: 30px;
+            flex-wrap: wrap;
+        }
+
+        .control-btn {
+            padding: 15px 30px;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            border: none;
+            color: white;
+            border-radius: 25px;
+            cursor: pointer;
+            font-size: 1.1rem;
+            font-weight: bold;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .control-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(102, 126, 234, 0.3);
+        }
+
+        /* MODAL STYLES */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.8);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 2000;
+            backdrop-filter: blur(5px);
+        }
+
+        .modal {
+            background: linear-gradient(135deg, #1a1a2e, #16213e);
+            border-radius: 20px;
+            padding: 30px;
+            max-width: 500px;
+            width: 90%;
+            border: 2px solid rgba(255, 255, 255, 0.1);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.5);
+            animation: modalSlideIn 0.3s ease;
+        }
+
+        @keyframes modalSlideIn {
+            from {
+                opacity: 0;
+                transform: translateY(-50px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .modal-title {
+            font-size: 1.8rem;
+            color: #ffd93d;
+        }
+
+        .modal-close {
+            background: none;
+            border: none;
+            color: white;
+            font-size: 2rem;
+            cursor: pointer;
+            padding: 0;
+            width: 40px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            transition: background 0.3s ease;
+        }
+
+        .modal-close:hover {
+            background: rgba(255, 255, 255, 0.1);
+        }
+
+        .modal-content {
+            line-height: 1.6;
+            color: rgba(255, 255, 255, 0.9);
+        }
+
+        /* ANIMATIONS */
+        @keyframes celebrate {
+            0% {
+                transform: scale(1);
+            }
+
+            50% {
+                transform: scale(1.2);
+            }
+
+            100% {
+                transform: scale(1);
+            }
+        }
+
+        .celebrate {
+            animation: celebrate 0.5s ease 3;
+        }
+
+        @keyframes slideIn {
+            from {
+                transform: translateY(50px);
+                opacity: 0;
+            }
+
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+
+        .slide-in {
+            animation: slideIn 0.3s ease;
+        }
+
+        /* PARTICLES */
+        .particles {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: -1;
+        }
+
+        /* RESPONSIVE */
+        @media (max-width: 900px) {
+            .game-area {
+                grid-template-columns: 1fr;
+            }
+
+            .board {
+                max-width: 400px;
+                margin: 0 auto;
+            }
+
+            h1 {
+                font-size: 2.5rem;
+            }
+        }
+
+        @media (max-width: 600px) {
+            .board {
+                max-width: 300px;
+                gap: 8px;
+            }
+
+            .tile {
+                font-size: 1.5rem;
+            }
+
+            .stats-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .controls {
+                flex-direction: column;
+            }
+
+            .control-btn {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="particles" id="particles"></div>
+
+    <div class="game-container">
+        <header>
+            <h1>15 PUZZLE ADVENTURE</h1>
+            <div class="subtitle">Move tiles strategically to solve the puzzle. Compete against the clock!</div>
+        </header>
+
+        <div class="game-area">
+            <div class="board-container">
+                <div class="board" id="board"></div>
+            </div>
+
+            <div class="sidebar">
+                <div class="stats-card">
+                    <div class="card-title">📊 GAME STATS</div>
+                    <div class="stats-grid">
+                        <div class="stat">
+                            <div class="stat-value" id="moves">0</div>
+                            <div class="stat-label">MOVES</div>
+                        </div>
+                        <div class="stat">
+                            <div class="stat-value" id="timer">00:00</div>
+                            <div class="stat-label">TIME</div>
+                        </div>
+                        <div class="stat">
+                            <div class="stat-value" id="score">00</div>
+                            <div class="stat-label">SCORE</div>
+                        </div>
+                        <div class="stat">
+                            <div class="stat-value" id="streak">0x</div>
+                            <div class="stat-label">STREAK</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="achievements-card">
+                    <div class="card-title">🏆 ACHIEVEMENTS</div>
+                    <div class="achievements-grid" id="achievements"></div>
+                </div>
+
+            </div>
+        </div>
+
+  
+    </div>
+
+    <script>
+        // ==================== GAME STATE ====================
+        let gameState = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, null];
+        let moves = 0;
+        let gameTime = 0;
+        let timerInterval = null;
+        let score = 1000;
+        let streak = 0;
+        let difficulty = 'medium';
+        let moveHistory = [];
+        let achievements = [];
+        let powerUps = { hint: 3, shuffle: 2, freeze: 1, reveal: 2 };
+        let freezeTime = false;
+        let soundEnabled = true;
+        let isCompetitionMode = false;
+        let challengeEndTime = Date.now() + 24 * 60 * 60 * 1000;
+
+
+        // Ajoutez cette fonction après vos autres fonctions JavaScript
+            function generatePreviewImage() {
+                // Créer un canvas pour l'image de prévisualisation
+                const canvas = document.createElement('canvas');
+                canvas.width = 1200;
+                canvas.height = 630;
+                const ctx = canvas.getContext('2d');
+
+                // Fond
+                const gradient = ctx.createLinearGradient(0, 0, 1200, 630);
+                gradient.addColorStop(0, '#0f0c29');
+                gradient.addColorStop(0.5, '#302b63');
+                gradient.addColorStop(1, '#24243e');
+                ctx.fillStyle = gradient;
+                ctx.fillRect(0, 0, 1200, 630);
+
+                // Titre
+                ctx.fillStyle = '#FFFFFF';
+                ctx.font = 'bold 60px Arial';
+                ctx.textAlign = 'center';
+                ctx.fillText('15 PUZZLE ADVENTURE', 600, 150);
+
+                // Sous-titre
+                ctx.font = '30px Arial';
+                ctx.fillStyle = 'rgba(255, 255, 255, 0.8)';
+                ctx.fillText('Défiez vos compétences de résolution de puzzle !', 600, 220);
+
+                // Mini puzzle exemple
+                const puzzleSize = 200;
+                const startX = 600 - puzzleSize / 2;
+                const startY = 350;
+
+                // Dessiner un mini puzzle
+                for (let i = 0; i < 16; i++) {
+                    const row = Math.floor(i / 4);
+                    const col = i % 4;
+                    const x = startX + col * 50;
+                    const y = startY + row * 50;
+
+                    // Fond de la tuile
+                    ctx.fillStyle = i === 15 ? 'rgba(255, 255, 255, 0.1)' : '#667eea';
+                    ctx.fillRect(x, y, 45, 45);
+
+                    // Bordure
+                    ctx.strokeStyle = 'rgba(255, 255, 255, 0.3)';
+                    ctx.lineWidth = 2;
+                    ctx.strokeRect(x, y, 45, 45);
+
+                    // Numéro (sauf la dernière case vide)
+                    if (i < 15) {
+                        ctx.fillStyle = '#FFFFFF';
+                        ctx.font = 'bold 20px Arial';
+                        ctx.textAlign = 'center';
+                        ctx.fillText((i + 1).toString(), x + 22, y + 30);
+                    }
+                }
+
+                // URL
+                ctx.font = '20px Arial';
+                ctx.fillStyle = 'rgba(255, 255, 255, 0.6)';
+                ctx.fillText('jouez-maintenant.com/15-puzzle-adventure', 600, 580);
+
+                // Convertir en Data URL
+                const dataURL = canvas.toDataURL('image/png');
+
+                // Mettre à jour les meta tags dynamiquement
+                updateMetaTagsWithImage(dataURL);
+
+                return dataURL;
+            }
+
+            function updateMetaTagsWithImage(imageUrl) {
+                // Mettre à jour les meta tags Open Graph
+                const ogImage = document.querySelector('meta[property="og:image"]');
+                if (ogImage) {
+                    ogImage.content = imageUrl;
+                }
+
+                // Mettre à jour les meta tags Twitter
+                const twitterImage = document.querySelector('meta[name="twitter:image"]');
+                if (twitterImage) {
+                    twitterImage.content = imageUrl;
+                }
+            }
+
+            // Appeler la fonction au chargement
+            document.addEventListener('DOMContentLoaded', function () {
+                // Générer une image de prévisualisation
+                const previewImage = generatePreviewImage();
+
+                // Vous pouvez aussi précharger l'image pour les bots
+                const img = new Image();
+                img.src = previewImage;
+                img.style.display = 'none';
+                document.body.appendChild(img);
+            });
+        // ==================== INITIALIZE GAME ====================
+        function initGame() {
+            console.log('🎮 Initializing Puzzle Adventure...');
+            initAchievements();
+            createParticles();
+            updateDisplay();
+            startTimer();
+            updateChallengeTimer();
+            shuffleBoard();
+        }
+
+        // ==================== ACHIEVEMENTS SYSTEM ====================
+        function initAchievements() {
+            achievements = [
+                {
+                    id: 'first_move',
+                    title: 'First Move',
+                    icon: '👣',
+                    earned: true,
+                    description: 'Make your first move in the game',
+                    reward: '+100 XP'
+                },
+                {
+                    id: 'fast_solver',
+                    title: 'Speed Demon',
+                    icon: '⚡',
+                    earned: false,
+                    condition: () => gameTime < 60,
+                    description: 'Solve the puzzle in under 1 minute',
+                    reward: '+500 XP'
+                },
+                {
+                    id: 'perfect_game',
+                    title: 'Perfectionist',
+                    icon: '💯',
+                    earned: false,
+                    condition: () => moves < 100,
+                    description: 'Solve the puzzle in less than 100 moves',
+                    reward: '+750 XP'
+                },
+                {
+                    id: 'streak_master',
+                    title: 'Hot Streak',
+                    icon: '🔥',
+                    earned: false,
+                    condition: () => streak >= 5,
+                    description: 'Achieve a 5-move streak without mistakes',
+                    reward: '+300 XP'
+                },
+                {
+                    id: 'night_owl',
+                    title: 'Night Owl',
+                    icon: '🌙',
+                    earned: false,
+                    description: 'Play between 10 PM and 6 AM',
+                    reward: '+200 XP'
+                },
+                {
+                    id: 'collector',
+                    title: 'Power Collector',
+                    icon: '🃏',
+                    earned: false,
+                    description: 'Use all power-ups in a single game',
+                    reward: '+1000 XP'
+                },
+                {
+                    id: 'puzzle_master',
+                    title: 'Puzzle Master',
+                    icon: '🧩',
+                    earned: false,
+                    description: 'Complete 10 puzzles',
+                    reward: '+1500 XP'
+                },
+                {
+                    id: 'no_hint_challenge',
+                    title: 'Independent',
+                    icon: '🎯',
+                    earned: false,
+                    description: 'Complete a puzzle without using hints',
+                    reward: '+400 XP'
+                },
+                {
+                    id: 'speed_runner',
+                    title: 'Speed Runner',
+                    icon: '🏃',
+                    earned: false,
+                    description: 'Solve 3 puzzles in under 5 minutes total',
+                    reward: '+800 XP'
+                }
+            ];
+            updateAchievements();
+        }
+
+        function showAchievementDetails(achievement) {
+            const modal = document.createElement('div');
+            modal.className = 'modal-overlay';
+            modal.innerHTML = `
+                <div class="modal">
+                    <div class="modal-header">
+                        <h2 class="modal-title">${achievement.icon} ${achievement.title}</h2>
+                        <button class="modal-close" onclick="this.closest('.modal-overlay').remove()">×</button>
+                    </div>
+                    <div class="modal-content">
+                        <p><strong>Status:</strong> ${achievement.earned ? '✅ UNLOCKED' : '🔒 LOCKED'}</p>
+                        <p><strong>Description:</strong> ${achievement.description}</p>
+                        <p><strong>Reward:</strong> ${achievement.reward}</p>
+                        ${achievement.condition ? `<p><strong>Condition:</strong> ${achievement.condition.toString()}</p>` : ''}
+                        <div style="margin-top: 20px; text-align: center;">
+                            <button onclick="this.closest('.modal-overlay').remove()" 
+                                    style="padding: 10px 30px; background: #667eea; color: white; border: none; border-radius: 8px; cursor: pointer;">
+                                Close
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            `;
+            document.body.appendChild(modal);
+        }
+
+        function updateAchievements() {
+            const container = document.getElementById('achievements');
+            container.innerHTML = '';
+
+            achievements.forEach(achievement => {
+                const div = document.createElement('div');
+                div.className = `achievement ${achievement.earned ? '' : 'locked'}`;
+                div.innerHTML = `
+                    <div class="achievement-icon">${achievement.icon}</div>
+                    <div>${achievement.title}</div>
+                `;
+                div.onclick = () => showAchievementDetails(achievement);
+                container.appendChild(div);
+            });
+        }
+
+        function unlockAchievement(id) {
+            const achievement = achievements.find(a => a.id === id);
+            if (achievement && !achievement.earned) {
+                achievement.earned = true;
+                updateAchievements();
+                showNotification(`🏆 Achievement Unlocked: ${achievement.title}! ${achievement.reward}`);
+            }
+        }
+
+        // ==================== ENHANCED DISPLAY ====================
+        function updateDisplay() {
+            const board = document.getElementById('board');
+            board.innerHTML = '';
+
+            const emptyIndex = gameState.indexOf(null);
+
+            gameState.forEach((value, index) => {
+                const tile = document.createElement('div');
+
+                if (value === null) {
+                    tile.className = 'tile empty';
+                } else {
+                    tile.className = 'tile number';
+                    tile.textContent = value;
+                    tile.dataset.index = index;
+                    tile.dataset.value = value;
+
+                    if (value === index + 1) {
+                        tile.classList.add('correct');
+                    }
+
+                    if (canMove(index, emptyIndex)) {
+                        tile.classList.add('highlight');
+                    }
+
+                    tile.onclick = () => handleTileClick(value, index);
+                }
+
+                board.appendChild(tile);
+            });
+
+            document.getElementById('moves').textContent = moves;
+            document.getElementById('score').textContent = score;
+            document.getElementById('streak').textContent = `${streak}x`;
+
+            checkAchievements();
+            updatePowerUpButtons();
+        }
+
+        // ==================== ENHANCED TILE CLICK ====================
+        function handleTileClick(value, index) {
+            const emptyIndex = gameState.indexOf(null);
+
+            if (canMove(index, emptyIndex)) {
+                moveHistory.push([...gameState]);
+
+                gameState[emptyIndex] = value;
+                gameState[index] = null;
+                moves++;
+
+                streak = checkWin() ? 0 : streak + 1;
+                score = Math.max(0, 1000 - (moves * 10) + (streak * 50));
+
+                animateTileMove(value, index, emptyIndex);
+
+                if (checkWin()) {
+                    handleWin();
+                }
+
+                updateDisplay();
+            } else {
+                board.classList.add('shake');
+                setTimeout(() => board.classList.remove('shake'), 500);
+            }
+        }
+
+        // ==================== ANIMATIONS ====================
+        function animateTileMove(value, fromIndex, toIndex) {
+            const tiles = document.querySelectorAll('.tile.number');
+            tiles.forEach(tile => {
+                if (parseInt(tile.textContent) === value) {
+                    tile.classList.add('celebrate');
+                    setTimeout(() => tile.classList.remove('celebrate'), 1500);
+                }
+            });
+        }
+
+        // ==================== POWER-UPS SYSTEM ====================
+        function usePowerUp(type) {
+            if (powerUps[type] <= 0) return;
+
+            switch (type) {
+                case 'hint':
+                    showHint();
+                    break;
+                case 'shuffle':
+                    shuffleAdjacentTiles();
+                    break;
+                case 'freeze':
+                    freezeTimer();
+                    break;
+                case 'reveal':
+                    revealCorrectPositions();
+                    break;
+            }
+
+            powerUps[type]--;
+            updatePowerUpButtons();
+            showNotification(`✨ ${type.toUpperCase()} power-up used!`);
+        }
+
+        function showHint() {
+            const emptyIndex = gameState.indexOf(null);
+            const movable = getMovableTiles(emptyIndex);
+
+            if (movable.length > 0) {
+                const bestMove = movable.find(tile => {
+                    const tileIndex = gameState.indexOf(tile);
+                    const newEmptyIndex = tileIndex;
+                    const newGameState = [...gameState];
+                    newGameState[emptyIndex] = tile;
+                    newGameState[tileIndex] = null;
+
+                    let improvement = 0;
+                    gameState.forEach((val, idx) => {
+                        if (val !== null && val === idx + 1) improvement++;
+                    });
+                    return improvement > 0;
+                }) || movable[0];
+
+                const tileIndex = gameState.indexOf(bestMove);
+                const tile = document.querySelector(`.tile[data-value="${bestMove}"]`);
+                if (tile) {
+                    tile.style.boxShadow = '0 0 20px 5px gold';
+                    setTimeout(() => tile.style.boxShadow = '', 2000);
+                }
+            }
+        }
+
+        function shuffleAdjacentTiles() {
+            const emptyIndex = gameState.indexOf(null);
+            const movable = getMovableTiles(emptyIndex);
+
+            for (let i = movable.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                const tile1 = movable[i];
+                const tile2 = movable[j];
+
+                const index1 = gameState.indexOf(tile1);
+                const index2 = gameState.indexOf(tile2);
+
+                [gameState[index1], gameState[index2]] = [gameState[index2], gameState[index1]];
+            }
+
+            moves += 5;
+            updateDisplay();
+        }
+
+        function freezeTimer() {
+            freezeTime = true;
+            setTimeout(() => {
+                freezeTime = false;
+                showNotification('⏰ Time freeze ended!');
+            }, 10000);
+            showNotification('⏰ Time Frozen for 10 seconds!');
+        }
+
+        function revealCorrectPositions() {
+            const tiles = document.querySelectorAll('.tile.number');
+            tiles.forEach(tile => {
+                const value = parseInt(tile.textContent);
+                const index = parseInt(tile.dataset.index);
+
+                if (value === index + 1) {
+                    tile.style.background = 'linear-gradient(145deg, #4caf50, #2e7d32)';
+                } else {
+                    tile.style.background = 'linear-gradient(145deg, #ff6b6b, #c62828)';
+                }
+            });
+
+            setTimeout(() => updateDisplay(), 3000);
+        }
+
+        // ==================== GAME MECHANICS ====================
+        function startNewGame() {
+            gameState = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, null];
+            moves = 0;
+            gameTime = 0;
+            score = 1000;
+            streak = 0;
+            moveHistory = [];
+            freezeTime = false;
+            updateDisplay();
+            startTimer();
+            shuffleBoard();
+            showNotification('🔄 New game started!');
+        }
+
+        function undoMove() {
+            if (moveHistory.length > 0) {
+                gameState = moveHistory.pop();
+                moves = Math.max(0, moves - 1);
+                updateDisplay();
+                showNotification('↩️ Last move undone');
+            }
+        }
+
+        function showSolution() {
+            gameState = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, null];
+            updateDisplay();
+            showNotification('🎯 Puzzle solved! Try it yourself next time!');
+        }
+
+        function setDifficulty(level) {
+            difficulty = level;
+            document.querySelectorAll('.difficulty-btn').forEach(btn => btn.classList.remove('active'));
+            event.target.classList.add('active');
+
+            switch (level) {
+                case 'easy':
+                    powerUps = { hint: 5, shuffle: 3, freeze: 2, reveal: 3 };
+                    break;
+                case 'medium':
+                    powerUps = { hint: 3, shuffle: 2, freeze: 1, reveal: 2 };
+                    break;
+                case 'hard':
+                    powerUps = { hint: 1, shuffle: 1, freeze: 0, reveal: 1 };
+                    break;
+                case 'expert':
+                    powerUps = { hint: 0, shuffle: 0, freeze: 0, reveal: 0 };
+                    break;
+            }
+
+            updatePowerUpButtons();
+            showNotification(`⚡ Difficulty set to ${level.toUpperCase()}`);
+        }
+
+        // ==================== WIN HANDLING ====================
+        function handleWin() {
+            clearInterval(timerInterval);
+
+            const timeBonus = Math.max(0, 300 - gameTime);
+            const moveBonus = Math.max(0, 200 - moves);
+            const streakBonus = streak * 100;
+            score += timeBonus + moveBonus + streakBonus;
+
+            unlockAchievement('perfect_game');
+            if (gameTime < 60) unlockAchievement('fast_solver');
+            if (streak >= 5) unlockAchievement('streak_master');
+
+            createConfetti();
+
+            setTimeout(() => {
+                const winModal = document.createElement('div');
+                winModal.className = 'modal-overlay';
+                winModal.innerHTML = `
+                    <div class="modal">
+                        <div class="modal-header">
+                            <h2 class="modal-title">🎉 PUZZLE SOLVED!</h2>
+                            <button class="modal-close" onclick="this.closest('.modal-overlay').remove()">×</button>
+                        </div>
+                        <div class="modal-content">
+                            <div style="text-align: center; margin: 20px 0;">
+                                <div style="font-size: 3rem;">🏆</div>
+                            </div>
+                            <div style="font-size: 1.2rem; margin-bottom: 20px;">
+                                <p><strong>Time:</strong> ${formatTime(gameTime)}</p>
+                                <p><strong>Moves:</strong> ${moves}</p>
+                                <p><strong>Streak:</strong> ${streak}x</p>
+                                <p><strong>Final Score:</strong> ${score}</p>
+                            </div>
+                            <div style="display: flex; gap: 10px; justify-content: center;">
+                                <button onclick="shareScore()" 
+                                        style="padding: 10px 20px; background: #4d96ff; color: white; border: none; border-radius: 8px; cursor: pointer;">
+                                    📱 Share Score
+                                </button>
+                                <button onclick="this.closest('.modal-overlay').remove(); startNewGame()" 
+                                        style="padding: 10px 20px; background: #6bcf7f; color: white; border: none; border-radius: 8px; cursor: pointer;">
+                                    🔄 Play Again
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                `;
+                document.body.appendChild(winModal);
+            }, 500);
+        }
+
+        // ==================== UTILITY FUNCTIONS ====================
+        function canMove(tileIndex, emptyIndex) {
+            const diff = Math.abs(tileIndex - emptyIndex);
+            const sameRow = Math.floor(tileIndex / 4) === Math.floor(emptyIndex / 4);
+            return (diff === 4) || (diff === 1 && sameRow);
+        }
+
+        function getMovableTiles(emptyIndex) {
+            const movable = [];
+            const directions = [emptyIndex - 1, emptyIndex + 1, emptyIndex - 4, emptyIndex + 4];
+
+            directions.forEach(dir => {
+                if (dir >= 0 && dir < 16) {
+                    if (Math.abs(dir - emptyIndex) === 1) {
+                        if (Math.floor(dir / 4) === Math.floor(emptyIndex / 4)) {
+                            movable.push(gameState[dir]);
+                        }
+                    } else {
+                        movable.push(gameState[dir]);
+                    }
+                }
+            });
+
+            return movable.filter(tile => tile !== null);
+        }
+
+        function shuffleBoard() {
+            gameState = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, null];
+
+            for (let i = 0; i < 100; i++) {
+                const emptyIndex = gameState.indexOf(null);
+                const movable = getMovableTiles(emptyIndex);
+
+                if (movable.length > 0) {
+                    const randomTile = movable[Math.floor(Math.random() * movable.length)];
+                    const tileIndex = gameState.indexOf(randomTile);
+
+                    gameState[emptyIndex] = randomTile;
+                    gameState[tileIndex] = null;
+                }
+            }
+
+            updateDisplay();
+        }
+
+        function checkWin() {
+            for (let i = 0; i < 15; i++) {
+                if (gameState[i] !== i + 1) return false;
+            }
+            return gameState[15] === null;
+        }
+
+        function checkAchievements() {
+            const hour = new Date().getHours();
+            if (hour >= 22 || hour <= 6) {
+                unlockAchievement('night_owl');
+            }
+
+            if (moves > 0) {
+                unlockAchievement('first_move');
+            }
+        }
+
+        // ==================== TIMER FUNCTIONS ====================
+        function startTimer() {
+            if (timerInterval) clearInterval(timerInterval);
+            gameTime = 0;
+            timerInterval = setInterval(() => {
+                if (!freezeTime) {
+                    gameTime++;
+                    updateTimerDisplay();
+                }
+            }, 1000);
+        }
+
+        function updateTimerDisplay() {
+            const minutes = Math.floor(gameTime / 60).toString().padStart(2, '0');
+            const seconds = (gameTime % 60).toString().padStart(2, '0');
+            document.getElementById('timer').textContent = `${minutes}:${seconds}`;
+        }
+
+        function updateChallengeTimer() {
+            setInterval(() => {
+                const timeLeft = challengeEndTime - Date.now();
+                if (timeLeft > 0) {
+                    const hours = Math.floor(timeLeft / (1000 * 60 * 60));
+                    const minutes = Math.floor((timeLeft % (1000 * 60 * 60)) / (1000 * 60));
+                    const seconds = Math.floor((timeLeft % (1000 * 60)) / 1000);
+                    document.getElementById('challengeTimer').textContent =
+                        `${hours.toString().padStart(2, '0')}:${minutes.toString().padStart(2, '0')}:${seconds.toString().padStart(2, '0')}`;
+                }
+            }, 1000);
+        }
+
+        // ==================== UI UPDATES ====================
+        function updatePowerUpButtons() {
+            document.getElementById('hintBtn').textContent = `💡 HINT (${powerUps.hint})`;
+            document.getElementById('shuffleBtn').textContent = `🔀 SHUFFLE (${powerUps.shuffle})`;
+            document.getElementById('freezeBtn').textContent = `❄️ FREEZE TIME (${powerUps.freeze})`;
+            document.getElementById('revealBtn').textContent = `👁️ REVEAL (${powerUps.reveal})`;
+
+            Object.keys(powerUps).forEach(key => {
+                const btn = document.getElementById(`${key}Btn`);
+                btn.disabled = powerUps[key] <= 0;
+                if (powerUps[key] <= 0) {
+                    btn.classList.add('cooldown');
+                } else {
+                    btn.classList.remove('cooldown');
+                }
+            });
+        }
+
+        function showNotification(message) {
+            const notification = document.createElement('div');
+            notification.style.cssText = `
+                position: fixed;
+                top: 20px;
+                right: 20px;
+                background: linear-gradient(135deg, #667eea, #764ba2);
+                color: white;
+                padding: 15px 25px;
+                border-radius: 10px;
+                box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+                z-index: 1000;
+                animation: slideIn 0.3s ease;
+                font-weight: bold;
+            `;
+            notification.textContent = message;
+            document.body.appendChild(notification);
+
+            setTimeout(() => {
+                notification.style.opacity = '0';
+                notification.style.transform = 'translateX(100px)';
+                setTimeout(() => notification.remove(), 300);
+            }, 3000);
+        }
+
+        // ==================== VISUAL EFFECTS ====================
+        function createParticles() {
+            const particles = document.getElementById('particles');
+            for (let i = 0; i < 50; i++) {
+                const particle = document.createElement('div');
+                particle.style.cssText = `
+                    position: absolute;
+                    width: 2px;
+                    height: 2px;
+                    background: white;
+                    border-radius: 50%;
+                    left: ${Math.random() * 100}%;
+                    top: ${Math.random() * 100}%;
+                    opacity: ${Math.random() * 0.5};
+                    animation: float ${3 + Math.random() * 5}s linear infinite;
+                `;
+                particles.appendChild(particle);
+            }
+
+            const style = document.createElement('style');
+            style.textContent = `
+                @keyframes float {
+                    0% { transform: translateY(0) rotate(0deg); }
+                    100% { transform: translateY(-100vh) rotate(360deg); }
+                }
+            `;
+            document.head.appendChild(style);
+        }
+
+        function createConfetti() {
+            const colors = ['#ff6b6b', '#ffd93d', '#6bcf7f', '#4d96ff', '#764ba2'];
+            for (let i = 0; i < 100; i++) {
+                const confetti = document.createElement('div');
+                confetti.style.cssText = `
+                    position: fixed;
+                    width: 10px;
+                    height: 10px;
+                    background: ${colors[Math.floor(Math.random() * colors.length)]};
+                    border-radius: ${Math.random() > 0.5 ? '50%' : '0'};
+                    left: ${Math.random() * 100}%;
+                    top: -10px;
+                    opacity: 0.8;
+                    z-index: 1000;
+                    animation: fall ${1 + Math.random() * 2}s linear forwards;
+                    transform: rotate(${Math.random() * 360}deg);
+                `;
+                document.body.appendChild(confetti);
+
+                setTimeout(() => confetti.remove(), 3000);
+            }
+
+            const style = document.createElement('style');
+            style.textContent = `
+                @keyframes fall {
+                    0% { transform: translateY(0) rotate(0deg); }
+                    100% { transform: translateY(100vh) rotate(720deg); }
+                }
+            `;
+            document.head.appendChild(style);
+        }
+
+        // ==================== SOUND SYSTEM ====================
+        function toggleSound() {
+            soundEnabled = !soundEnabled;
+            const btn = event.target;
+            btn.textContent = soundEnabled ? '🔊 SOUND ON' : '🔇 SOUND OFF';
+            showNotification(soundEnabled ? 'Sound enabled' : 'Sound disabled');
+        }
+
+        // ==================== FORMATTING ====================
+        function formatTime(seconds) {
+            const mins = Math.floor(seconds / 60);
+            const secs = seconds % 60;
+            return `${mins}:${secs.toString().padStart(2, '0')}`;
+        }
+
+        // ==================== SOCIAL FEATURES ====================
+        function shareScore() {
+            const text = `I scored ${score} points in 15 Puzzle Adventure! Time: ${formatTime(gameTime)}, Moves: ${moves}. Can you beat me?`;
+            if (navigator.share) {
+                navigator.share({
+                    title: '15 Puzzle Adventure',
+                    text: text,
+                    url: window.location.href
+                });
+            } else {
+                navigator.clipboard.writeText(text);
+                showNotification('📋 Score copied to clipboard!');
+            }
+        }
+
+        // ==================== INITIALIZATION ====================
+        document.addEventListener('DOMContentLoaded', initGame);
+    </script>
+</body>
+
+</html>
