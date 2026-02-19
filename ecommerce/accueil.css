@@ -1,0 +1,66 @@
+* {
+    box-sizing: border-box;
+}
+body {
+
+    /* background: url('./image/arr3.jpg') center/cover no-repeat; */
+    opacity: inherit;
+}
+body img:first-child {
+    height: 50px;
+    margin-left: 0;
+    /* border: 2px double cyan; */
+    width: 90px;
+}
+body>img:first-child:hover {
+    height: 55px;
+    cursor: pointer;
+}
+.banniere {
+    text-align: center;
+    background-color: rgb(20, 136, 231);
+    font-size: 30px;
+    font-weight: bold;
+    font-family: monospace;
+}
+b > u > h1 {
+
+    text-align: center;
+
+}
+
+.menu {
+    /* background-color: cyan; */
+    /* border: 3px outset rgb(8, 78, 83); */
+    display: flex;
+    justify-content: space-between;
+align-items: center;
+    position: fixed;
+    width: 100%;
+    padding: 0rem 3rem;
+
+}
+.menu>a:hover {
+    font-size: 15px;
+}
+#firsta {
+    margin-left: 0;
+}
+
+.acceuil {
+    border: 2px solid black;
+    color: rgb(48, 34, 34);
+    background-color: steelblue;
+    width: 20cm;
+    font-size: 25px;
+    font-family: 'Courier New', Courier, monospace;
+    font-weight: 900;
+    /* background-image: url('./image/co0ol\ copie.png');*/
+}
+#inscrit {
+    border: 5px solid cyan;
+    background-color: rgb(172, 128, 128);
+    margin-left: 81%;
+    font-size: 30px;
+    font-family: serif;
+}
