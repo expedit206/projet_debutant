@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta http-equiv="X-UA-Compatible" content="IE=edge">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <link rel="stylesheet" href="./style.css">
+        <title>generateur de mot de passe</title>
+    </head>
+    <body>
+        <div class="container">
+            <input type="text" class="motPasse" readonly>
+            <div id="range">
+                <input type="range" class="range" min="8" max="20"><span class="valeur">8</span>
+            </div>
+            <div class="criteres">
+                <label for="lettreMinuscule">a-z</label>
+                <input type="checkbox" id="lettreMinuscule">
+                <label for="lettreMajuscule" class="lettreMajuscule">A-z</label><input type="checkbox" id="lettreMajuscule">
+                <label for="chiffres" class="chiffres">0-9</label><input type="checkbox" id="chiffres">
+                <label for="caracteres" class="caracteres">!-?</label><input type="checkbox" id="caracteres">
+            </div>
+            <button class="generer">generer mot de passe</button>
+
+        </div>
+        <div class="checked">
+            <label for="check">check</label>
+            <input type="checkbox" id="check"></div>
+
+        <script src="./generateur.js"></script>
+    </body>
+</html>
