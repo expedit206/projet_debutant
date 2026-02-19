@@ -1,0 +1,26 @@
+.orange{
+    background-color: orange;
+    height: 50px;
+    width: 50px;
+    border-radius: 50px;
+    /* translate: -50% -20%; */
+    text-align: center;
+    position: absolute;
+    transition: 8s ease;
+    top: 0vh;
+    left: 0;
+    /* z-index: 4; */
+}
+.start{
+    margin-top: 5vh;
+    z-index: 100;
+}
+body{
+    /* background-color: yellow;     */
+    height: 80vh;
+}
+.main{
+    background-color: black;
+    height: 90vh;
+    min-width: 100%;
+}

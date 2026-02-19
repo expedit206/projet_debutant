@@ -1,0 +1,9 @@
+.bull{
+    background: rgb(236, 198, 198)000;
+    height: 15px;
+    width: 15px;
+    border-radius: 50px;
+    position: absolute;
+    translate: -50% -50%;
+    z-index: -1;
+}

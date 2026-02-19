@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>animate</title>
+    <style>
+        body{
+            background-color: yellow;
+        }
+
+.container{
+    width: 10%;
+    height: 15%;
+    position: absolute;
+    border-radius: 100% 100%;
+    visibility: hidden;
+}
+/* #one{
+left: 10%;
+}
+#two{
+    left: 20%;
+}
+#three{
+    left: 40%;
+}
+#four{
+    left:50%;
+} */
+.button{
+    margin-top: 45vh;
+    margin-left: 50%;
+    width: 10vw;
+    height: 5vh;
+    border-radius: 30px;
+    background-color:rgb(71, 243, 71);
+    font-size : 3vw;
+    font-weight: bold;
+    font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
+    border:8px red ridge;
+    padding-bottom: 3.6%;
+    padding-top: 0;
+    cursor: pointer;
+    text-align: center;
+}
+.score{
+    width: 15%;
+    height: 100%;
+    border-radius: 30px;
+    background-color:rgb(244, 250, 244);
+    font-size: 3vw;
+    font-weight: bold;
+    font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
+    text-align: center;
+    display: flex;
+}
+.number{
+    
+    width: 70%;
+    height: 100%;
+    /* background-color: rgba(229, 188, 196, 0.363); */
+    border-top-right-radius: 30px;
+    border-bottom-right-radius: 30px;
+    font-size: 3vw  ;
+    /* position: relative; */
+}
+@media screen and (max-width: 500px){
+    .container{
+    width: 25%;
+    height:16%;
+}
+.button{
+border-width: 5px;
+width: 30%;
+height: 40px;
+font-size: 200%;
+padding-top: 0;
+padding-bottom: 35px;
+    }
+    .score{
+font-size: 150%;
+width: 37%;
+height: 30px;
+margin-top: 13px;
+    }
+    .number{       
+         height: 35px;
+        padding-top:10% ;
+font-size: 100%;
+
+    }
+}
+@media screen and (max-width: 320px){
+    .container{
+    width: 25%;
+    height: 13%;}
+    /* .button{
+width: 15%;
+height: 20%;
+margin-left: 80%;
+    } */
+}
+
+    </style>
+
+</head>
+<body><center>
+    
+    <div id="one" class="container"  style="background-color: rgb(255, 0, 64)"></div>
+    <div id="two" class="container" style="background-color: rgba(0, 0, 255, 0.959)"></div>
+    <div id="three" class="container" style="background-color: rgba(238, 130, 238, 0.986);"></div>
+    <div id="four" class="container" style="background-color: rgb(108, 196, 130);"></div>
+    
+</center>
+<div class="score"> <div>score </div> <div class="number">0</div></div>
+    <p><button class="button" >start</button></p>
+
+
+    <script>    
+    body=document.querySelector('body')
+container=document.querySelectorAll('.container')
+number=document.querySelector('.number')
+a= number.textContent
+
+
+container.forEach(element => {
+    
+    
+//         a=a*1-1
+// number.textContent=a
+
+    
+    element.addEventListener("click", ()=>{
+        
+    element.style.visibility="hidden"
+        a=a*1+1
+        // alert(a)
+number.textContent=a
+    })
+});
+        button=document.querySelector('.button');
+button.addEventListener("click", ()=>{ button.style.visibility="hidden"})
+       button.addEventListener("click",()=>{
+ 
+            const one =document.querySelector('#one');
+            one.style.visibility="visible";
+            let rand=0
+            let id=null;            
+
+            let pos = -13; 
+//repetition
+b=body.innerHTML
+
+id= setInterval(() => {
+    if(a==-5){
+    alert('game over')   
+    clearInterval(id) 
+    window.location.href="animate.html"
+    }
+    // let rand
+    //conditions apres une repetition(condition initiaux)
+    if(pos==100){
+                    pos=-13;
+                    a=a*1-1
+                    number.textContent=a
+                    one.style.visibility='visible'
+                    rand=Math.random()*100;
+                    one.style.top=pos +"vh";
+                    one.style.left=rand+"vw";       
+                }
+ //fin de la condition initial apres une repetiotion
+
+
+//condition initiaux et pendant l'animation
+                
+                    if(rand<50){
+                        if(pos==-13){      
+                                          rand=Math.random()*100-1;
+
+
+                        }
+                        
+                        pos=pos+1;
+                        rand=rand+0.3;
+                      
+                        one.style.left=rand+"vw";
+                    
+                        
+                        one.style.top=pos+"vh";
+                }
+                else{ 
+                    if(pos==-13){      
+                                          rand=Math.random()*100;
+
+
+                        }
+                    pos=pos+1;
+                  
+                    
+                  rand=rand-0.3;
+                //   one.style.transition="0.3s ease"
+// if(rand)
+                   one.style.left=rand+"vw";
+
+                   
+              one.style.top=pos+"vh";
+
+                }
+            
+            
+            }, 30);
+        })
+
+// //deuxieme
+
+
+       button.addEventListener("click",()=>{
+
+            const two =document.querySelector('#two');
+            two.style.visibility="visible";
+            let rand=0
+            let id=null;            
+
+            let pos = 0; 
+//repetition
+
+            id= setInterval(() => {
+
+                // let rand
+//conditions apres une repetition(condition initiaux)
+                if(pos==100){
+                    a=a*1-1
+number.textContent=a
+two.style.visibility='visible'
+                        rand=Math.random()*100;
+                    pos=0;
+                    two.style.top=pos +"vh";
+                    two.style.left=rand+"vw";       
+                }
+ //fin de la condition initial apres une repetiotion
+
+
+//condition initiaux et pendant l'animation
+                
+                    if(rand<50){
+                        
+                        if(pos==0){      
+                                          rand=Math.random()*100-1;
+
+
+                        }
+                        pos=pos+1;
+                        rand=rand+0.3;
+                      
+                        two.style.left=rand+"vw";
+                    
+                        
+                        two.style.top=pos+"vh";
+                }
+                else{      if(pos==0){      
+                                          rand=Math.random()*100-1;
+
+
+                        }
+                    pos=pos+1;
+                  
+                    
+                  rand=rand-0.3;
+                //   one.style.transition="0.3s ease"
+// if(rand)
+two.style.left=rand+"vw";
+
+                   
+two.style.top=pos+"vh";
+
+                }
+            
+            
+            }, 20);
+        })
+
+
+
+
+
+        button.addEventListener("click",()=>{
+
+const three =document.querySelector('#three');
+three.style.visibility="visible";
+let rand=0
+let id=null;            
+
+let pos = 0; 
+//repetition
+
+id= setInterval(() => {
+
+    // let rand
+//conditions apres une repetition(condition initiaux)
+    if(pos==100){
+        a=a*1-1
+number.textContent=a
+three.style.visibility='visible'
+            rand=Math.random()*100;
+        pos=0;
+        three.style.top=pos +"vh";
+        three.style.left=rand+"vw";       
+    }
+//fin de la condition initial apres une repetiotion
+
+
+//condition initiaux et pendant l'animation
+    
+        if(rand<50){
+            if(pos==0){      
+                                          rand=Math.random()*100-1;
+
+
+                        }
+            
+            pos=pos+1;
+            rand=rand+0.3;
+          
+            three.style.left=rand+"vw";
+        
+            
+            three.style.top=pos+"vh";
+    }
+    else{      if(pos==0){      
+                                          rand=Math.random()*100-1;
+
+
+                        }
+        pos=pos+1;
+      
+        
+      rand=rand-0.3;
+    //   one.style.transition="0.3s ease"
+// if(rand)
+three.style.left=rand+"vw";
+
+       
+three.style.top=pos+"vh";
+
+    }
+
+
+}, 25);
+})
+
+
+//         // troisieme
+
+
+button.addEventListener("click",()=>{
+
+const four =document.querySelector('#four');
+four.style.visibility="visible";
+let rand=0
+let id=null;            
+
+let pos = 0; 
+//repetition
+
+id= setInterval(() => {
+
+    // let rand
+//conditions apres une repetition(condition initiaux)
+    if(pos==100){
+        a=a*1-1
+number.textContent=a
+four.style.visibility='visible'
+            rand=Math.random()*100;
+        pos=0;
+        four.style.top=pos +"vh";
+        four.style.left=rand+"vw";       
+    }
+//fin de la condition initial apres une repetiotion
+
+
+//condition initiaux et pendant l'animation
+    
+        if(rand<50){
+            
+            if(pos==0){      
+                                          rand=Math.random()*100-1;
+
+
+                        }
+            pos=pos+1;
+            rand=rand+0.3;
+          
+            four.style.left=rand+"vw";
+        
+            
+            four.style.top=pos+"vh";
+    }
+    else{      if(pos==0){      
+                                          rand=Math.random()*100-1;
+
+
+                        }
+        pos=pos+1;
+      
+        
+      rand=rand-0.3;
+    //   one.style.transition="0.3s ease"
+// if(rand)
+four.style.left=rand+"vw";
+
+       
+four.style.top=pos+"vh";
+
+    }
+
+
+}, 28);
+})
+        
+    </script>
+</body>
+</html>
