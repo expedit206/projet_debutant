@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Yoga Flow - Entraînement Personnalisé</title>
+    <link rel="stylesheet" href="./style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Roboto+Slab:wght@300;400;500&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+</head>
+
+<body>
+    <div class="container">
+        <header class="app-header">
+            <h1><i class="fas fa-spa"></i> Yoga Flow</h1>
+            <p class="subtitle">Votre entraînement personnalisé de méditation active</p>
+        </header>
+
+        <main class="main-content">
+            <div class="app-container" id="app-container">
+                <!-- Le contenu sera injecté ici par JavaScript -->
+            </div>
+        </main>
+
+        <footer class="app-footer">
+            <p>Respirez, détendez-vous, répétez</p>
+            <div class="footer-info">
+                <span id="total-time">Total: 0 min</span>
+                <span id="pose-count">0 poses</span>
+            </div>
+        </footer>
+
+        <!-- Modale d'ajout de nouvelle pose -->
+        <div class="modal" id="add-pose-modal">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h3><i class="fas fa-plus-circle"></i> Ajouter une nouvelle pose</h3>
+                    <button class="close-modal">&times;</button>
+                </div>
+                <div class="modal-body">
+                    <div class="form-group">
+                        <label for="pose-name">Nom de la pose</label>
+                        <input type="text" id="pose-name" placeholder="Ex: Posture de l'arbre">
+                    </div>
+                    <div class="form-group">
+                        <label for="pose-duration">Durée (minutes)</label>
+                        <input type="number" id="pose-duration" min="1" max="30" value="2">
+                    </div>
+                    <div class="form-group">
+                        <label for="pose-image">Image (URL ou numéro 0-9)</label>
+                        <input type="text" id="pose-image" placeholder="Numéro 0-9" value="0">
+                    </div>
+                    <button id="add-pose-btn" class="btn btn-primary">
+                        <i class="fas fa-plus"></i> Ajouter la pose
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="./yoga.js"></script>
+</body>
+
+</html>

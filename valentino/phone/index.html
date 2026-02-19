@@ -1,0 +1,340 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="./style.css">
+    <title>auto-write</title>
+    <style>
+       
+*{
+    position: relative;
+}
+body{
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 90vh;
+}
+#text span.active{
+    /* background-color: blue; */
+    position: absolute;
+    animation: monAnimation 2s infinite;
+    transition: 3s ease infinite;
+}
+#text{
+    transition: background .5s ease;
+}
+
+
+@keyframes monAnimation{
+    0%{
+        left: 23%;
+        top: 0%;
+        background-color: pink;
+        background: rgb(255, 255, 255);
+    }
+    5%{
+        left: 17%;
+        top: 0%;
+        background-color: pink;
+        background: rgb(255, 255, 255);
+    }
+    
+    20%{
+        left: 0;
+        top: 20%;
+        background-color: rgba(45, 179, 96, 0.932)
+    }
+    35%{
+        left: 2%;
+        top: 35%;
+        background-color: rgba(45, 159, 179, 0.932)
+    }
+    45%{
+        left: 48%;
+        top: 93%;
+        background-color: pink ;
+    }
+    55%{
+        left: 52%;
+        top: 93%;
+        background-color: pink ;
+    }
+    65%{
+        left: 95%;
+        top: 35%;
+        background-color: orange ;
+
+    }
+    72%{
+        left: 96%;
+        top: 20%;
+        background-color: orange ;
+
+    }
+    
+    81%{
+        left: 82%;
+        top: 0;
+        background-color: pink ;
+    }
+    85%{
+        left: 78%;
+        top: 0;
+        background-color: pink ;
+    }
+    
+    90%{
+        left: 50%;
+        top: 20%;
+        background-color: pink ;
+    }
+    100%{
+        left: 20%;
+        top: 0%;
+        display: none;
+        visibility: hidden;
+        background-color: pink ;
+    }
+}
+b{
+    width: 2vw;
+}
+h1{
+    background-color: rgb(240, 143, 215);
+    height: 75vh;
+    width: 60vw;
+    padding: 3rem;
+    box-shadow: 0px 0px 20px 7px rgb(75, 145, 209) inset;
+}
+span{
+    /* background-color: black; */
+}
+/* b{
+top: -20vh;
+} */
+
+
+.dear{
+    top: 30%;
+    position: relative;
+    font-family: monospace;
+}
+.dayi{
+    top: 40%;
+    position: relative;
+    font-family: monospace;
+}
+
+/* .retirer{
+    left: -40vw;
+    transition: 5s ease-in-out;
+} */
+
+@keyframes animation{
+    0%{
+        top:30vh;
+    }
+    50%{
+        top:20vh;
+    }
+    100%{
+        top:0vh;
+    }
+}
+.activ{
+    animation: animation 5s;
+}
+
+@media screen and (max-width: 360px){
+    h1{
+    height: 60vh;
+    width: 70vw;
+font-size: 1.5rem;
+    }
+    span{
+        font-size: 1.1rem;
+    }
+}
+    </style>
+</head>
+<body>
+    <center>
+        <h1 id="text">
+             <div class="dear"></div>
+             <div class="dayi"></div>
+        </h1></center>
+    
+    <script>
+    const texte = document.querySelector('#text')
+let letterIndex = 0
+let wordIndex = 0
+let verif= true
+const metiers = [
+    'bonne fete de la saint valentin'
+]
+
+const affiche = () => {
+
+    const metiercontent = document.createElement('span')
+    // console.log(metiercontent);
+    if(verif==true){
+    let writting=setTimeout(() => { // console.log('r');
+        if (wordIndex < metiers.length) {
+            if (letterIndex < metiers[wordIndex].length) {
+                // console.log(metiers[wordIndex][letterIndex])
+                metiercontent.textContent = metiers[wordIndex][letterIndex]
+                texte.appendChild(metiercontent)
+                letterIndex++
+                affiche()
+            } else {
+                setTimeout(() => {
+                    wordIndex++
+                    letterIndex = 0
+                    // metiercontent.classList.remove('active')
+                    affiche()
+                }, 2500);
+            }
+        }else{
+            wordIndex=0
+            affiche()
+        }
+    }, 30);
+// console.log(verif);
+
+}
+
+    setTimeout(() => {
+      let active=setTimeout(() => {
+            
+            metiercontent.classList.toggle('active')
+        }, 400);
+        setTimeout(() => {
+            
+            // metiercontent.style.visibility='hidden'
+            // metiercontent.remove()
+        }, 500);
+    }, 2500);
+}
+affiche()
+// console.log(metiers);
+
+
+const changerfond=()=>{
+    setInterval(() => {
+        // texte.style.background=`black`
+        texte.style.background=`rgba(${Math.random()*255},${Math.random()*255},${Math.random()*255},${Math.random()})`
+        setTimeout(() => {
+            
+        }, 2000);
+        
+        // texte.style.background=`rgb(255, 255, 255)`
+        // texte.style.background=`green`
+        
+    }, 1500);
+}
+
+
+setTimeout(() => {
+    let span=document.querySelectorAll('span')
+    
+    changerfond()
+verif=false
+}, 14000);
+    
+
+// ###########
+// second stept
+// ###########
+
+const dear=['t', 'o', ' ','y','o','u',' ', 'm','y',' ','d','e','a','r']
+i=0
+const divDear=document.querySelector('.dear')
+// console.log(divDear);
+
+
+function functiondear(){
+    setTimeout(() => {
+    const b=document.createElement('b')
+    // for(i=0; i<dear.length;i++){
+    if(i==dear.length){ return}
+    b.textContent+=dear[i]
+    b.classList.toggle('activ')
+        setTimeout(() => {
+            // b.remove()
+
+        }, 14000);
+    b.style.color=`rgb(${Math.random()*255},${Math.random()*255},${Math.random()})`
+
+    divDear.appendChild(b)
+    
+    i++
+    // console.log(i);
+
+    functiondear()
+}, 500);
+}
+setTimeout(() => {
+    
+    functiondear()
+    // retire()
+}, 15000);
+
+const dayi=['D', 'A','Y','I','N','A']
+const divDayi=document.querySelector('.dayi')
+
+j=0
+function functiondayi(){
+    setTimeout(() => {
+        const d=document.createElement('i')
+        if(j==dayi.length){ return}
+    // for(i=0; i<dear.length;i++){
+        // console.log(i);
+    d.textContent+=dayi[j]
+    d.classList.toggle('activ')
+    d.style.color=`rgb(${Math.random()*255},${Math.random()*255},${Math.random()})`
+    divDayi.appendChild(d)
+    j++
+    // console.log(dayi);
+    // console.log(i);
+   
+    functiondayi()
+}, 500);
+}
+setTimeout(() => {
+    
+    functiondayi()
+}, 25000);
+
+// je suis ici
+function retire(){
+    b.classList.toggle('retirer')
+
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    </script>
+    <script src="./app.js"></script>
+</body>
+</html>
